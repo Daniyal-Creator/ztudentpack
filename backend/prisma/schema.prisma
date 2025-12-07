@@ -8,13 +8,265 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  password      String
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  resetToken    String?   @unique
-  resetTokenExpiry DateTime?
-} 
+  id                  String           @id @default(cuid())
+  name                String?
+  email               String           @unique
+  password            String
+  image               String?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  resetToken          String?          @unique
+  resetTokenExpiry    DateTime?
+  assignments         Assignment[]     @relation("AssignmentCreator")
+  studentAssignments  Assignment[]     @relation("AssignmentStudent")
+  comments            Comment[]
+  files               File[]
+  notifications       Notification[]
+  createdProjects     Project[]        @relation("ProjectCreator")
+  assignedTasks       Task[]           @relation("TaskAssignee")
+  tasks               Task[]           @relation("TaskCreator")
+  sentInvitations     TeamInvitation[] @relation("Inviter")
+  receivedInvitations TeamInvitation[] @relation("InvitedUser")
+  teamMembers         TeamMember[]
+  activities          Activity[]
+}
+
+model Team {
+  id          String           @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  projects    Project[]
+  tasks       Task[]
+  invitations TeamInvitation[]
+  members     TeamMember[]
+  activities  Activity[]
+}
+
+model TeamMember {
+  id       String   @id @default(cuid())
+  role     Role     @default(MEMBER)
+  joinedAt DateTime @default(now())
+  userId   String
+  teamId   String
+  team     Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, teamId])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  title       String
+  description String?
+  status      ProjectStatus @default(ACTIVE)
+  dueDate     DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  creatorId   String
+  teamId      String?
+  files       File[]
+  creator     User          @relation("ProjectCreator", fields: [creatorId], references: [id])
+  team        Team?         @relation(fields: [teamId], references: [id])
+  tasks       Task[]
+  activities  Activity[]
+}
+
+model Task {
+  id               String           @id @default(cuid())
+  title            String
+  description      String?
+  status           TaskStatus       @default(TODO)
+  priority         Priority         @default(MEDIUM)
+  dueDate          DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  creatorId        String
+  assigneeId       String?
+  projectId        String?
+  teamId           String?
+  isRecurring      Boolean          @default(false)
+  recurringEndDate DateTime?
+  recurringPattern String?
+  comments         Comment[]
+  files            File[]
+  assignee         User?            @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  creator          User             @relation("TaskCreator", fields: [creatorId], references: [id])
+  project          Project?         @relation(fields: [projectId], references: [id])
+  team             Team?            @relation(fields: [teamId], references: [id])
+  dependencies     TaskDependency[] @relation("DependentTask")
+  dependents       TaskDependency[] @relation("DependsOnTask")
+  activities       Activity[]
+}
+
+model Assignment {
+  id          String           @id @default(cuid())
+  title       String
+  description String?
+  dueDate     DateTime
+  status      AssignmentStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  creatorId   String
+  studentId   String?
+  creator     User             @relation("AssignmentCreator", fields: [creatorId], references: [id])
+  student     User?            @relation("AssignmentStudent", fields: [studentId], references: [id])
+  files       File[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  authorId  String
+  taskId    String?
+  fileId    String?  @unique
+  author    User     @relation(fields: [authorId], references: [id])
+  file      File?    @relation("CommentFile", fields: [fileId], references: [id])
+  task      Task?    @relation(fields: [taskId], references: [id])
+}
+
+model File {
+  id           String      @id @default(cuid())
+  name         String
+  url          String
+  size         Int
+  type         String
+  createdAt    DateTime    @default(now())
+  uploaderId   String
+  taskId       String?
+  projectId    String?
+  assignmentId String?
+  commentId    String?     @unique
+  comment      Comment?    @relation("CommentFile")
+  assignment   Assignment? @relation(fields: [assignmentId], references: [id])
+  project      Project?    @relation(fields: [projectId], references: [id])
+  task         Task?       @relation(fields: [taskId], references: [id])
+  uploader     User        @relation(fields: [uploaderId], references: [id])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  title     String
+  message   String
+  type      NotificationType @default(GENERAL)
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id])
+}
+
+model TaskDependency {
+  id            String   @id @default(cuid())
+  dependentId   String
+  dependsOnId   String
+  createdAt     DateTime @default(now())
+  dependentTask Task     @relation("DependentTask", fields: [dependentId], references: [id])
+  dependsOnTask Task     @relation("DependsOnTask", fields: [dependsOnId], references: [id])
+
+  @@unique([dependentId, dependsOnId])
+}
+
+model TeamInvitation {
+  id        String           @id @default(cuid())
+  email     String
+  role      Role             @default(MEMBER)
+  status    InvitationStatus @default(PENDING)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  teamId    String
+  invitedBy String
+  userId    String?
+  inviter   User             @relation("Inviter", fields: [invitedBy], references: [id])
+  team      Team             @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user      User?            @relation("InvitedUser", fields: [userId], references: [id])
+
+  @@unique([email, teamId, status])
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ProjectStatus {
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum AssignmentStatus {
+  PENDING
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+}
+
+enum NotificationType {
+  GENERAL
+  TASK_ASSIGNED
+  TASK_COMPLETED
+  PROJECT_INVITATION
+  COMMENT_ADDED
+  DEADLINE_REMINDER
+  TASK_DEPENDENCY_UPDATED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+model Activity {
+  id          String       @id @default(cuid())
+  action      ActivityType
+  description String
+  metadata    Json?        // Store additional data like project/task IDs
+  createdAt   DateTime     @default(now())
+  
+  // Relations
+  userId      String
+  user        User         @relation(fields: [userId], references: [id])
+  projectId   String?
+  project     Project?     @relation(fields: [projectId], references: [id])
+  taskId      String?
+  task        Task?        @relation(fields: [taskId], references: [id])
+  teamId      String?
+  team        Team?        @relation(fields: [teamId], references: [id])
+}
+
+enum ActivityType {
+  PROJECT_CREATED
+  PROJECT_UPDATED
+  PROJECT_COMPLETED
+  PROJECT_DELETED
+  TASK_CREATED
+  TASK_UPDATED
+  TASK_COMPLETED
+  TASK_DELETED
+  TASK_ASSIGNED
+  TEAM_CREATED
+  TEAM_MEMBER_ADDED
+  TEAM_MEMBER_REMOVED
+  COMMENT_ADDED
+  FILE_UPLOADED
+}

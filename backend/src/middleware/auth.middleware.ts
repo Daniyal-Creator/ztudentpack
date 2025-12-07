@@ -25,10 +25,15 @@ export const protect = async (req: Request, res: Response, next: NextFunction) =
     // Get token from header
     const authHeader = req.headers.authorization
     if (!authHeader?.startsWith('Bearer ')) {
-      return res.status(401).json({ message: 'Not authorized' })
+      return res.status(401).json({ message: 'Not authorized - No token provided' })
     }
 
     const token = authHeader.split(' ')[1]
+
+    // Check if token exists
+    if (!token) {
+      return res.status(401).json({ message: 'Not authorized - No token provided' })
+    }
 
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key') as JwtPayload
@@ -48,10 +53,27 @@ export const protect = async (req: Request, res: Response, next: NextFunction) =
     }
 
     // Add user to request
-    req.user = user
+    req.user = {
+      id: user.id,
+      name: user.name || '',
+      email: user.email
+    }
     next()
   } catch (error) {
     console.error('Auth middleware error:', error)
-    res.status(401).json({ message: 'Not authorized' })
+    
+    if (error instanceof jwt.JsonWebTokenError) {
+      if (error.message === 'jwt malformed') {
+        return res.status(401).json({ message: 'Not authorized - Invalid token format' })
+      } else if (error.message === 'jwt expired') {
+        return res.status(401).json({ message: 'Not authorized - Token expired' })
+      } else {
+        return res.status(401).json({ message: 'Not authorized - Invalid token' })
+      }
+    } else if (error instanceof jwt.TokenExpiredError) {
+      return res.status(401).json({ message: 'Not authorized - Token expired' })
+    } else {
+      return res.status(401).json({ message: 'Not authorized' })
+    }
   }
 } 

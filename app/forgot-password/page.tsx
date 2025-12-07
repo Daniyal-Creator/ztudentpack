@@ -12,18 +12,23 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
 import { useTheme } from "next-themes"
+import { useAuth } from "@/contexts/auth.context"
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [progress, setProgress] = useState(0)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [error, setError] = useState("")
   const router = useRouter()
   const { theme } = useTheme()
+  const { forgotPassword: sendResetEmail } = useAuth()
+  const { forgotPassword } = useAuth()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setError("")
 
     // Simulate loading progress
     const interval = setInterval(() => {
@@ -36,13 +41,24 @@ export default function ForgotPasswordPage() {
       })
     }, 100)
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const result = await sendResetEmail(email)
+      
       clearInterval(interval)
       setIsLoading(false)
       setProgress(0)
-      setIsSubmitted(true)
-    }, 1500)
+      
+      if (result.success) {
+        setIsSubmitted(true)
+      } else {
+        setError(result.error || "Failed to send reset email")
+      }
+    } catch (error) {
+      clearInterval(interval)
+      setIsLoading(false)
+      setProgress(0)
+      setError("An unexpected error occurred")
+    }
   }
 
   return (
@@ -87,6 +103,12 @@ export default function ForgotPasswordPage() {
             </div>
 
             {isLoading && <Progress value={progress} className="h-1 w-full" />}
+            
+            {error && (
+              <div className="rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950/20">
+                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+              </div>
+            )}
 
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-4">

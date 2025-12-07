@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Separator } from "@/components/ui/separator"
 import { Progress } from "@/components/ui/progress"
 import { useTheme } from "next-themes"
+import { useAuth } from "@/contexts/auth.context"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -22,12 +23,16 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [error, setError] = useState("")
   const router = useRouter()
   const { theme } = useTheme()
+  const { login: loginUser } = useAuth()
+  const { login } = useAuth()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setError("")
 
     // Simulate loading progress
     const interval = setInterval(() => {
@@ -40,14 +45,25 @@ export default function LoginPage() {
       })
     }, 100)
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const result = await loginUser(email, password, rememberMe)
+      
       clearInterval(interval)
       setIsLoading(false)
       setProgress(0)
-      // Redirect to dashboard or home page after successful login
-      router.push("/")
-    }, 1500)
+      
+      if (result.success) {
+        // Redirect to dashboard after successful login
+        router.push("/dashboard")
+      } else {
+        setError(result.error || "Login failed")
+      }
+    } catch (error) {
+      clearInterval(interval)
+      setIsLoading(false)
+      setProgress(0)
+      setError("An unexpected error occurred")
+    }
   }
 
   return (
@@ -88,6 +104,12 @@ export default function LoginPage() {
             </div>
 
             {isLoading && <Progress value={progress} className="h-1 w-full" />}
+            
+            {error && (
+              <div className="rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950/20">
+                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">

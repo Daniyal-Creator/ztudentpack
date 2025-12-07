@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Separator } from "@/components/ui/separator"
 import { Progress } from "@/components/ui/progress"
 import { useTheme } from "next-themes"
+import { useAuth } from "@/contexts/auth.context"
 
 export default function RegisterPage() {
   const [name, setName] = useState("")
@@ -26,8 +27,10 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [progress, setProgress] = useState(0)
   const [passwordStrength, setPasswordStrength] = useState(0)
+  const [error, setError] = useState("")
   const router = useRouter()
   const { theme } = useTheme()
+  const { register: registerAccount, login: loginUser } = useAuth()
 
   // Password validation criteria
   const hasMinLength = password.length >= 8
@@ -64,16 +67,17 @@ export default function RegisterPage() {
     e.preventDefault()
 
     if (!passwordsMatch) {
-      alert("Passwords do not match")
+      setError("Passwords do not match")
       return
     }
 
     if (!agreeTerms) {
-      alert("You must agree to the terms and conditions")
+      setError("You must agree to the terms and conditions")
       return
     }
 
     setIsLoading(true)
+    setError("")
 
     // Simulate loading progress
     const interval = setInterval(() => {
@@ -86,14 +90,33 @@ export default function RegisterPage() {
       })
     }, 100)
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const result = await registerAccount(name, email, password, confirmPassword)
+      
       clearInterval(interval)
       setIsLoading(false)
       setProgress(0)
-      // Redirect to login page after successful registration
-      router.push("/login")
-    }, 1500)
+      
+      if (result.success) {
+        // Auto login after successful registration
+        const loginResult = await loginUser(email, password, true)
+        
+        if (loginResult.success) {
+          // Redirect to dashboard after successful login
+          router.push("/dashboard")
+        } else {
+          // If auto login fails, redirect to login page
+          router.push("/login")
+        }
+      } else {
+        setError(result.error || "Registration failed")
+      }
+    } catch (error) {
+      clearInterval(interval)
+      setIsLoading(false)
+      setProgress(0)
+      setError("An unexpected error occurred")
+    }
   }
 
   return (
@@ -134,6 +157,12 @@ export default function RegisterPage() {
             </div>
 
             {isLoading && <Progress value={progress} className="h-1 w-full" />}
+            
+            {error && (
+              <div className="rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950/20">
+                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">

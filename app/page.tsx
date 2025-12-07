@@ -20,6 +20,11 @@ import {
   Users,
   BarChart,
   Layers,
+  FileText,
+  BarChart3,
+  Activity,
+  Paperclip,
+  Calendar,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -99,34 +104,34 @@ export default function LandingPage() {
 
   const features = [
     {
-      title: "Smart Automation",
-      description: "Automate repetitive tasks and workflows to save time and reduce errors.",
-      icon: <Zap className="size-5" />,
+      title: "Project Management",
+      description: "Create and manage projects with due dates, status tracking, and team collaboration.",
+      icon: <FileText className="size-5" />,
     },
     {
-      title: "Advanced Analytics",
-      description: "Gain valuable insights with real-time data visualization and reporting.",
-      icon: <BarChart className="size-5" />,
+      title: "Task Organization",
+      description: "Break down projects into manageable tasks with priorities, assignments, and deadlines.",
+      icon: <BarChart3 className="size-5" />,
     },
     {
       title: "Team Collaboration",
-      description: "Work together seamlessly with integrated communication tools.",
+      description: "Invite team members, assign roles, and work together on projects effectively.",
       icon: <Users className="size-5" />,
     },
     {
-      title: "Enterprise Security",
-      description: "Keep your data safe with end-to-end encryption and compliance features.",
-      icon: <Shield className="size-5" />,
+      title: "Activity Tracking",
+      description: "Monitor all actions with comprehensive activity logs and notifications.",
+      icon: <Activity className="size-5" />,
     },
     {
-      title: "Seamless Integration",
-      description: "Connect with your favorite tools through our extensive API ecosystem.",
-      icon: <Layers className="size-5" />,
+      title: "File Management",
+      description: "Upload and share files directly related to projects and tasks.",
+      icon: <Paperclip className="size-5" />,
     },
     {
-      title: "24/7 Support",
-      description: "Get help whenever you need it with our dedicated support team.",
-      icon: <Star className="size-5" />,
+      title: "Calendar & Scheduling",
+      description: "Plan meetings, set deadlines, and track important dates in one place.",
+      icon: <Calendar className="size-5" />,
     },
   ]
 
@@ -138,7 +143,7 @@ export default function LandingPage() {
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-2 font-bold">
             <div className="size-8 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground">
-              S
+              Z
             </div>
             <span>Ztudentpack</span>
           </div>
@@ -249,38 +254,40 @@ export default function LandingPage() {
               className="text-center max-w-3xl mx-auto mb-12"
             >
               <Badge className="mb-4 rounded-full px-4 py-1.5 text-sm font-medium" variant="secondary">
-                Launching Soon
+                For Students & Teams
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-                Elevate Your Workflow with SaaSify
+                Streamline Your Academic & Project Workflow
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                The all-in-one platform that helps teams collaborate, automate, and deliver exceptional results.
-                Streamline your processes and focus on what matters most.
+                The all-in-one platform that helps students and teams manage projects, tasks, and collaborate efficiently.
+                Organize your academic and professional work in one place.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="rounded-full h-12 px-8 text-base" asChild>
                   <Link href="/register">
-                    Start Free Trial
+                    Get Started
                     <ArrowRight className="ml-2 size-4" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" className="rounded-full h-12 px-8 text-base">
-                  Book a Demo
+                <Button size="lg" variant="outline" className="rounded-full h-12 px-8 text-base" asChild>
+                  <Link href="/dashboard">
+                    View Dashboard
+                  </Link>
                 </Button>
               </div>
               <div className="flex items-center justify-center gap-4 mt-6 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Check className="size-4 text-primary" />
-                  <span>No credit card</span>
+                  <span>Free to use</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Check className="size-4 text-primary" />
-                  <span>14-day trial</span>
+                  <span>For students & teams</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Check className="size-4 text-primary" />
-                  <span>Cancel anytime</span>
+                  <span>Easy to get started</span>
                 </div>
               </div>
             </motion.div>
@@ -379,18 +386,18 @@ export default function LandingPage() {
               {[
                 {
                   step: "01",
-                  title: "Create Account",
-                  description: "Sign up in seconds with just your email. No credit card required to get started.",
+                  title: "Sign Up",
+                  description: "Create your account in seconds. Free to use for students and teams.",
                 },
                 {
                   step: "02",
-                  title: "Configure Workspace",
-                  description: "Customize your workspace to match your team's unique workflow and requirements.",
+                  title: "Create Projects",
+                  description: "Start new projects, set deadlines, and organize your work effectively.",
                 },
                 {
                   step: "03",
-                  title: "Boost Productivity",
-                  description: "Start using our powerful features to streamline processes and achieve your goals.",
+                  title: "Add Tasks & Collaborate",
+                  description: "Break projects into tasks, assign team members, and track progress.",
                 },
               ].map((step, i) => (
                 <motion.div
@@ -439,44 +446,44 @@ export default function LandingPage() {
               {[
                 {
                   quote:
-                    "SaaSify has transformed how we manage our projects. The automation features have saved us countless hours of manual work.",
-                  author: "Sarah Johnson",
-                  role: "Project Manager, TechCorp",
+                    "Ztudentpack has transformed how I manage my academic projects. I can organize tasks, track progress, and collaborate with classmates effectively.",
+                  author: "Alex Johnson",
+                  role: "University Student",
                   rating: 5,
                 },
                 {
                   quote:
-                    "The analytics dashboard provides insights we never had access to before. It's helped us make data-driven decisions that have improved our ROI.",
-                  author: "Michael Chen",
-                  role: "Marketing Director, GrowthLabs",
+                    "The task management features have helped me stay on top of all my assignments and deadlines. No more forgotten due dates!",
+                  author: "Maria Chen",
+                  role: "Graduate Student",
                   rating: 5,
                 },
                 {
                   quote:
-                    "Customer support is exceptional. Any time we've had an issue, the team has been quick to respond and resolve it. Couldn't ask for better service.",
-                  author: "Emily Rodriguez",
-                  role: "Operations Lead, StartupX",
+                    "As a project manager, I love how I can manage both my academic and professional projects in one place. The team collaboration features are excellent.",
+                  author: "David Rodriguez",
+                  role: "Working Professional & Student",
                   rating: 5,
                 },
                 {
                   quote:
-                    "We've tried several similar solutions, but none compare to the ease of use and comprehensive features of SaaSify. It's been a game-changer.",
-                  author: "David Kim",
-                  role: "CEO, InnovateNow",
+                    "The activity tracking feature helps me stay focused and motivated. I can see my progress over time and celebrate achievements.",
+                  author: "Sarah Kim",
+                  role: "College Student",
                   rating: 5,
                 },
                 {
                   quote:
-                    "The collaboration tools have made remote work so much easier for our team. We're more productive than ever despite being spread across different time zones.",
-                  author: "Lisa Patel",
-                  role: "HR Director, RemoteFirst",
-                  rating: 5,
-                },
-                {
-                  quote:
-                    "Implementation was seamless, and the ROI was almost immediate. We've reduced our operational costs by 30% since switching to SaaSify.",
+                    "Working on group projects has never been easier. The team collaboration tools keep everyone on the same page and organized.",
                   author: "James Wilson",
-                  role: "COO, ScaleUp Inc",
+                  role: "Student Team Lead",
+                  rating: 5,
+                },
+                {
+                  quote:
+                    "This platform has become my go-to for managing all my projects, both academic and personal. Highly recommend for students!",
+                  author: "Lisa Patel",
+                  role: "Full-time Student",
                   rating: 5,
                 },
               ].map((testimonial, i) => (
@@ -859,34 +866,34 @@ export default function LandingPage() {
               <Accordion type="single" collapsible className="w-full">
                 {[
                   {
-                    question: "How does the 14-day free trial work?",
+                    question: "Is Ztudentpack really free to use?",
                     answer:
-                      "Our 14-day free trial gives you full access to all features of your selected plan. No credit card is required to sign up, and you can cancel at any time during the trial period with no obligation.",
+                      "Yes! Ztudentpack is completely free for students and teams. We believe that effective project management tools should be accessible to everyone without financial barriers.",
                   },
                   {
-                    question: "Can I change plans later?",
+                    question: "What can I do with Ztudentpack?",
                     answer:
-                      "Yes, you can upgrade or downgrade your plan at any time. If you upgrade, the new pricing will be prorated for the remainder of your billing cycle. If you downgrade, the new pricing will take effect at the start of your next billing cycle.",
+                      "You can create and manage projects, organize tasks with due dates and priorities, collaborate with team members, track your activity, manage files, and use our calendar features for scheduling.",
                   },
                   {
-                    question: "Is there a limit to how many users I can add?",
+                    question: "How does the team collaboration work?",
                     answer:
-                      "The number of users depends on your plan. The Starter plan allows up to 5 team members, the Professional plan allows up to 20, and the Enterprise plan has no limit on team members.",
+                      "You can invite team members to your projects, assign tasks, share files, leave comments, and track activity. Everyone on the team stays updated with notifications and progress tracking.",
                   },
                   {
-                    question: "Do you offer discounts for nonprofits or educational institutions?",
+                    question: "Is my data secure?",
                     answer:
-                      "Yes, we offer special pricing for nonprofits, educational institutions, and open-source projects. Please contact our sales team for more information.",
+                      "We take security seriously. All your data is securely stored and transmitted using industry-standard security practices. Your academic and project information is protected at all times.",
                   },
                   {
-                    question: "How secure is my data?",
+                    question: "Can I use Ztudentpack for academic projects?",
                     answer:
-                      "We take security very seriously. All data is encrypted both in transit and at rest. We use industry-standard security practices and regularly undergo security audits. Our platform is compliant with GDPR, CCPA, and other relevant regulations.",
+                      "Absolutely! Ztudentpack is designed specifically for both academic and professional projects. The assignment management features make it especially useful for students.",
                   },
                   {
-                    question: "What kind of support do you offer?",
+                    question: "How do I get started?",
                     answer:
-                      "Support varies by plan. All plans include email support, with the Professional plan offering priority email support. The Enterprise plan includes 24/7 phone and email support. We also have an extensive knowledge base and community forum available to all users.",
+                      "Simply sign up for an account, and you'll have immediate access to all features. No setup fees, no hidden costs – just start creating projects and organizing your tasks!",
                   },
                 ].map((faq, i) => (
                   <motion.div
@@ -924,28 +931,35 @@ export default function LandingPage() {
               className="flex flex-col items-center justify-center space-y-6 text-center"
             >
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-                Ready to Transform Your Workflow?
+                Start Managing Your Projects Today
               </h2>
               <p className="mx-auto max-w-[700px] text-primary-foreground/80 md:text-xl">
-                Join thousands of satisfied customers who have streamlined their processes and boosted productivity with
-                our platform.
+                Join students and teams who are already organizing their work more efficiently with Ztudentpack.
+                Get started for free in less than a minute.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mt-4">
-                <Button size="lg" variant="secondary" className="rounded-full h-12 px-8 text-base">
-                  Start Free Trial
-                  <ArrowRight className="ml-2 size-4" />
+                <Button size="lg" variant="secondary" className="rounded-full h-12 px-8 text-base" asChild>
+                  <Link href="/register">
+                    Create Free Account
+                    <ArrowRight className="ml-2 size-4" />
+                  </Link>
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
                   className="rounded-full h-12 px-8 text-base bg-transparent border-white text-white hover:bg-white/10"
+                  asChild
                 >
-                  Schedule a Demo
+                  <Link href="/dashboard">
+                    View Dashboard
+                  </Link>
                 </Button>
               </div>
-              <p className="text-sm text-primary-foreground/80 mt-4">
-                No credit card required. 14-day free trial. Cancel anytime.
-              </p>
+              <div className="flex items-center justify-center gap-4 mt-4">
+                <p className="text-sm text-primary-foreground/80">
+                  Free forever. No credit card required. Start organizing today.
+                </p>
+              </div>
             </motion.div>
           </div>
         </section>
@@ -956,12 +970,12 @@ export default function LandingPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 font-bold">
                 <div className="size-8 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground">
-                  S
+                  Z
                 </div>
-                <span>SaaSify</span>
+                <span>Ztudentpack</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Streamline your workflow with our all-in-one SaaS platform. Boost productivity and scale your business.
+                The all-in-one project management platform for students and teams. Organize tasks, collaborate effectively, and boost productivity.
               </p>
               <div className="flex gap-4">
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -1041,13 +1055,13 @@ export default function LandingPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Integrations
+                  <Link href="/dashboard" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Dashboard
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    API
+                  <Link href="/dashboard/projects" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Projects
                   </Link>
                 </li>
               </ul>
@@ -1056,22 +1070,22 @@ export default function LandingPage() {
               <h4 className="text-sm font-bold">Resources</h4>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
                     Documentation
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Guides
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/tutorials" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Tutorials
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/support" className="text-muted-foreground hover:text-foreground transition-colors">
                     Support
                   </Link>
                 </li>
@@ -1081,22 +1095,22 @@ export default function LandingPage() {
               <h4 className="text-sm font-bold">Company</h4>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Careers
+                  <Link href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
                     Terms of Service
                   </Link>
                 </li>
@@ -1105,16 +1119,16 @@ export default function LandingPage() {
           </div>
           <div className="flex flex-col gap-4 sm:flex-row justify-between items-center border-t border-border/40 pt-8">
             <p className="text-xs text-muted-foreground">
-              &copy; {new Date().getFullYear()} SaaSify. All rights reserved.
+              &copy; {new Date().getFullYear()} Ztudentpack. All rights reserved.
             </p>
             <div className="flex gap-4">
-              <Link href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                 Terms of Service
               </Link>
-              <Link href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <Link href="/cookies" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                 Cookie Policy
               </Link>
             </div>
