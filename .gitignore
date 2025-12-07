@@ -1,27 +1,67 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
+# Node
+node_modules/
 
-# next.js
-/.next/
-/out/
+# Next.js
+.next/
+out/
+.next/cache/
+.vercel/
+.vercel_build_output/
 
-# production
-/build
+# Production env files
+.env
+.env.local
+.env.*.local
 
-# debug
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
 
-# env files
-.env*
+# OS files
+.DS_Store
+Thumbs.db
 
-# vercel
-.vercel
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Build / output
+dist/
+build/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Prisma
+node_modules/.prisma/
+prisma/.env
+
+# Misc
+.cache/
+.tmp/
+tmp/
+public/uploads/
+uploads/
+
+# Debug
+debug.log*
+
+# Optional: ignore local env secrets created by editors
+.envrc
+
+# keep generated Next type file in repo if desired; do not ignore by default
+# next-env.d.ts
